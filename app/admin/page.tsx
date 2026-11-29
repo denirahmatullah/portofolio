@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useEffect, useState } from 'react';
@@ -63,18 +64,20 @@ export default function AdminDashboardPage() {
     let cancelled = false;
     fetch('/api/profile', { cache: 'no-store' })
       .then((res) => res.json())
-      .then((data: SiteConfig) => {
+      .then((data: unknown) => {
+        const result = data as SiteConfig;
+
         if (cancelled) return;
-        setFullConfig(data);
-        setNamaLengkap(data.namaLengkap);
-        setTeksTandaTangan(data.teksTandaTangan);
-        setAlamat(data.alamat);
-        setDeskripsiSingkat(data.deskripsiSingkat);
-        setNomorHpTampil(data.nomorHpTampil);
-        setLinkWhatsApp(data.linkWhatsApp);
-        setKeahlian(data.keahlian);
-        setSosialMedia(data.sosialMedia);
-        setPhotoUrl(data.photoUrl);
+        setFullConfig(result);
+        setNamaLengkap(result.namaLengkap);
+        setTeksTandaTangan(result.teksTandaTangan);
+        setAlamat(result.alamat);
+        setDeskripsiSingkat(result.deskripsiSingkat);
+        setNomorHpTampil(result.nomorHpTampil);
+        setLinkWhatsApp(result.linkWhatsApp);
+        setKeahlian(result.keahlian);
+        setSosialMedia(result.sosialMedia);
+        setPhotoUrl(result.photoUrl);
       })
       .catch(() => {
         if (!cancelled) setErrorMessage('Gagal memuat data profil dari server.');

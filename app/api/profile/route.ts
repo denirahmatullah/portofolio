@@ -1,3 +1,4 @@
+
 import { NextRequest, NextResponse } from 'next/server';
 import { verifySessionToken } from '@/lib/admin-auth';
 import {
@@ -13,13 +14,17 @@ import {
 
 export async function GET() {
   const config = await readPersistedSiteConfig();
+
   return NextResponse.json(config, {
     headers: { 'Cache-Control': 'no-store' },
   });
 }
 
 export async function PUT(req: NextRequest) {
-  const session = verifySessionToken(req.headers.get('authorization'));
+  const session = await verifySessionToken(
+    req.headers.get('authorization'),
+  );
+
   if (!session) {
     return NextResponse.json(
       { error: 'Akses ditolak. Silakan login kembali.' },
@@ -32,18 +37,27 @@ export async function PUT(req: NextRequest) {
     const current = await readPersistedSiteConfig();
     const candidate = mergeSiteConfig(current, patch);
 
-    // Always keep daftarProfesi synced to keahlian names and preserve server photoUrl
-    candidate.daftarProfesi = syncProfessionsFromSkills(candidate.keahlian);
+    candidate.daftarProfesi = syncProfessionsFromSkills(
+      candidate.keahlian,
+    );
+
     candidate.photoUrl = current.photoUrl;
 
     const errors = validateSiteConfig(candidate);
+
     if (errors.length > 0) {
-      return NextResponse.json({ error: errors[0], errors }, { status: 400 });
+      return NextResponse.json(
+        { error: errors[0], errors },
+        { status: 400 },
+      );
     }
 
     const saved = await writePersistedSiteConfig(candidate);
+
     return NextResponse.json(saved);
-  } catch {
+  } catch (error) {
+    console.error('Profile save error:', error);
+
     return NextResponse.json(
       { error: 'Gagal menyimpan konfigurasi profil.' },
       { status: 400 },
@@ -52,7 +66,10 @@ export async function PUT(req: NextRequest) {
 }
 
 export async function DELETE(req: NextRequest) {
-  const session = verifySessionToken(req.headers.get('authorization'));
+  const session = await verifySessionToken(
+    req.headers.get('authorization'),
+  );
+
   if (!session) {
     return NextResponse.json(
       { error: 'Akses ditolak. Silakan login kembali.' },
@@ -60,10 +77,21 @@ export async function DELETE(req: NextRequest) {
     );
   }
 
-  const current = await readPersistedSiteConfig();
-  const reset = await writePersistedSiteConfig({
-    ...SITE_CONFIG,
-    photoUrl: current.photoUrl,
-  });
-  return NextResponse.json(reset);
+  try {
+    const current = await readPersistedSiteConfig();
+
+    const reset = await writePersistedSiteConfig({
+      ...SITE_CONFIG,
+      photoUrl: current.photoUrl,
+    });
+
+    return NextResponse.json(reset);
+  } catch (error) {
+    console.error('Profile reset error:', error);
+
+    return NextResponse.json(
+      { error: 'Gagal mengatur ulang profil.' },
+      { status: 500 },
+    );
+  }
 }

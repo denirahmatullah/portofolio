@@ -1,30 +1,27 @@
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import path from 'node:path';
+
+import { getCloudflareContext } from '@opennextjs/cloudflare';
 import { SITE_CONFIG, type SiteConfig } from './site-config';
 import { mergeSiteConfig } from './portfolio-helpers';
 
-const DATA_DIR = path.resolve(process.cwd(), 'data');
+const PROFILE_KEY = 'site-config';
 
-function resolveDataPath(filename: string): string {
-  const safeName = path.basename(filename);
-  const resolved = path.resolve(DATA_DIR, safeName);
-  if (!resolved.startsWith(DATA_DIR + path.sep)) {
-    throw new Error('Invalid storage path');
-  }
-  return resolved;
-}
-
-async function ensureDataDir(): Promise<void> {
-  await mkdir(DATA_DIR, { recursive: true });
+function getKV() {
+  const { env } = getCloudflareContext();
+  return env.PORTFOLIO_KV;
 }
 
 export async function readPersistedSiteConfig(): Promise<SiteConfig> {
   try {
-    const filePath = resolveDataPath('site-config.json');
-    const raw = await readFile(filePath, 'utf8');
-    const parsed = JSON.parse(raw) as Partial<SiteConfig>;
-    return mergeSiteConfig(SITE_CONFIG, parsed);
-  } catch {
+    const saved = await getKV().get<Partial<SiteConfig>>(
+      PROFILE_KEY,
+      'json',
+    );
+
+    if (!saved) return SITE_CONFIG;
+
+    return mergeSiteConfig(SITE_CONFIG, saved);
+  } catch (error) {
+    console.error('Gagal membaca profil dari Cloudflare KV:', error);
     return SITE_CONFIG;
   }
 }
@@ -32,10 +29,10 @@ export async function readPersistedSiteConfig(): Promise<SiteConfig> {
 export async function writePersistedSiteConfig(
   nextConfig: SiteConfig,
 ): Promise<SiteConfig> {
-  await ensureDataDir();
-  const filePath = resolveDataPath('site-config.json');
   const merged = mergeSiteConfig(SITE_CONFIG, nextConfig);
-  await writeFile(filePath, JSON.stringify(merged, null, 2), 'utf8');
+
+  await getKV().put(PROFILE_KEY, JSON.stringify(merged));
+
   return merged;
 }
 
@@ -46,43 +43,17 @@ export interface StoredPhotoMeta {
 }
 
 export async function overwriteProfilePhoto(
-  bytes: Uint8Array,
-  mimeType: 'image/jpeg' | 'image/png' | 'image/webp',
+  _bytes: Uint8Array,
+  _mimeType: 'image/jpeg' | 'image/png' | 'image/webp',
 ): Promise<{ photoUrl: string; meta: StoredPhotoMeta }> {
-  await ensureDataDir();
-  const binPath = resolveDataPath('profile-photo.bin');
-  const metaPath = resolveDataPath('profile-photo.meta.json');
-  const meta: StoredPhotoMeta = {
-    mimeType,
-    updatedAt: Date.now(),
-    sizeBytes: bytes.byteLength,
-  };
-
-  // Directly overwrite the single fixed photo file so disk usage never grows
-  await writeFile(binPath, bytes);
-  await writeFile(metaPath, JSON.stringify(meta, null, 2), 'utf8');
-
-  const current = await readPersistedSiteConfig();
-  const photoUrl = `/api/photo?v=${meta.updatedAt}`;
-  await writePersistedSiteConfig({ ...current, photoUrl });
-
-  return { photoUrl, meta };
+  throw new Error(
+    'Upload foto belum diaktifkan. Penyimpanan R2 belum dikonfigurasi.',
+  );
 }
 
 export async function readProfilePhoto(): Promise<{
-  bytes: Buffer;
+  bytes: Uint8Array;
   meta: StoredPhotoMeta;
 } | null> {
-  try {
-    const binPath = resolveDataPath('profile-photo.bin');
-    const metaPath = resolveDataPath('profile-photo.meta.json');
-    const [bytes, metaRaw] = await Promise.all([
-      readFile(binPath),
-      readFile(metaPath, 'utf8'),
-    ]);
-    const meta = JSON.parse(metaRaw) as StoredPhotoMeta;
-    return { bytes, meta };
-  } catch {
-    return null;
-  }
+  return null;
 }

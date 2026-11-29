@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useEffect, useState } from 'react';
@@ -23,14 +24,23 @@ export default function AdminLoginPage() {
       router.replace('/admin');
       return;
     }
+
     let cancelled = false;
+
     fetch('/api/admin/status', { cache: 'no-store' })
       .then((res) => res.json())
-      .then((data: { configured?: boolean; usernameHint?: string }) => {
+      .then((data: unknown) => {
+        const result = data as {
+          configured?: boolean;
+          usernameHint?: string;
+        };
+
         if (cancelled) return;
-        setIsConfigured(Boolean(data.configured));
-        if (data.usernameHint) {
-          setUsername(data.usernameHint);
+
+        setIsConfigured(Boolean(result.configured));
+
+        if (result.usernameHint) {
+          setUsername(result.usernameHint);
         }
       })
       .catch(() => {
@@ -57,8 +67,10 @@ export default function AdminLoginPage() {
     }
 
     setSubmitting(true);
+
     try {
       const endpoint = isConfigured ? '/api/admin/login' : '/api/admin/claim';
+
       const res = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

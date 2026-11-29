@@ -1,3 +1,4 @@
+
 'use client';
 
 import {
@@ -29,11 +30,14 @@ export function SiteConfigProvider({
 
   useEffect(() => {
     let cancelled = false;
+
     fetch('/api/profile', { cache: 'no-store' })
       .then((res) => (res.ok ? res.json() : null))
-      .then((data: Partial<SiteConfig> | null) => {
-        if (!cancelled && data) {
-          setConfig(mergeSiteConfig(SITE_CONFIG, data));
+      .then((data: unknown) => {
+        const result = data as Partial<SiteConfig> | null;
+
+        if (!cancelled && result) {
+          setConfig(mergeSiteConfig(SITE_CONFIG, result));
         }
       })
       .catch(() => {
@@ -60,8 +64,10 @@ export function SiteConfigProvider({
 
 export function useSiteConfig(): SiteConfigContextValue {
   const ctx = useContext(SiteConfigContext);
+
   if (!ctx) {
     throw new Error('useSiteConfig must be used inside SiteConfigProvider');
   }
+
   return ctx;
 }
