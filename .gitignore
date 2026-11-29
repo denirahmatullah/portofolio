@@ -5,3 +5,9 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# Local Cloudflare files
+.wrangler/
+.dev.vars
+.open-next/
+tsconfig.tsbuildinfo
