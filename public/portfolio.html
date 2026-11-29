@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>R. DENI RAHMATULLAH — Portofolio Pribadi</title>
+  <meta name="description" content="Website portofolio pribadi modern dengan animasi scrollytelling, profil keahlian, layanan profesional, dan kontak langsung." />
+
+  <!-- Google Fonts: Playfair Display, Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Custom CSS3 Styling -->
+  <style>
+    :root {
+      --bg-canvas: #070709;
+      --text-primary: #f4f3ef;
+      --accent-gold: #d4af37;
+    }
+
+    html {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      scroll-behavior: auto;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background-color: rgba(212, 175, 55, 0.28);
+      color: #ffffff;
+    }
+
+    .glass-surface {
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.045) 0%,
+        rgba(255, 255, 255, 0.015) 100%
+      );
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .service-card-tilt {
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 220ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .service-card-spotlight {
+      pointer-events: none;
+      background: radial-gradient(
+        420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(212, 175, 55, 0.14),
+        transparent 60%
+      );
+      opacity: 0;
+      transition: opacity 220ms ease;
+    }
+
+    .service-card-tilt:hover .service-card-spotlight {
+      opacity: 1;
+    }
+
+    @keyframes typing-cursor-blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    .typing-cursor {
+      animation: typing-cursor-blink 0.9s steps(1) infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .typing-cursor { animation: none; }
+      .service-card-tilt { transition: none; }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#070709] text-[#F4F3EF]">
+
+  <!-- Top Navigation Bar (3-Zone Contract) -->
+  <header id="site-header" class="fixed inset-x-0 top-0 z-50 border-b border-transparent transition-colors duration-200">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-8 px-6 py-4">
+      <a href="#beranda" id="nav-brand" class="font-display text-lg font-semibold tracking-tight text-[#F4F3EF] whitespace-nowrap shrink-0">
+        R. DENI RAHMATULLAH
+      </a>
+
+      <nav aria-label="Navigasi Utama" class="hidden md:flex items-center gap-7 text-sm font-medium text-[#A9A8A2]">
+        <a href="#beranda" class="hover:text-[#F4F3EF] transition-colors whitespace-nowrap shrink-0">Beranda</a>
+        <a href="#tentang" class="hover:text-[#F4F3EF] transition-colors whitespace-nowrap shrink-0">Tentang</a>
+        <a href="#layanan" class="hover:text-[#F4F3EF] transition-colors whitespace-nowrap shrink-0">Layanan</a>
+        <a href="#kontak" class="hover:text-[#F4F3EF] transition-colors whitespace-nowrap shrink-0">Kontak</a>
+      </nav>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <a id="nav-cta" href="#" target="_blank" rel="noopener noreferrer"
+          class="hidden md:inline-flex items-center justify-center rounded-lg bg-[#D4AF37] px-4 py-2 text-xs font-semibold text-[#070709] transition-colors hover:bg-[#E5C158] whitespace-nowrap shrink-0">
+          Mulai Konsultasi
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-label="Buka menu navigasi" aria-expanded="false"
+          class="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/[0.1] bg-white/[0.03] text-[#F4F3EF] md:hidden">
+          <i data-lucide="menu" class="h-5 w-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu-drawer" class="hidden border-t border-white/[0.08] bg-[#0B0B0F]/95 px-6 py-5 backdrop-blur-xl md:hidden">
+      <nav aria-label="Navigasi Seluler" class="flex flex-col gap-3">
+        <a href="#beranda" class="mobile-nav-link flex min-h-[44px] items-center text-base font-medium text-[#D6D4CC] hover:text-[#D4AF37]">Beranda</a>
+        <a href="#tentang" class="mobile-nav-link flex min-h-[44px] items-center text-base font-medium text-[#D6D4CC] hover:text-[#D4AF37]">Tentang</a>
+        <a href="#layanan" class="mobile-nav-link flex min-h-[44px] items-center text-base font-medium text-[#D6D4CC] hover:text-[#D4AF37]">Layanan</a>
+        <a href="#kontak" class="mobile-nav-link flex min-h-[44px] items-center text-base font-medium text-[#D6D4CC] hover:text-[#D4AF37]">Kontak</a>
+        <a id="mobile-cta" href="#" target="_blank" rel="noopener noreferrer"
+          class="mt-2 inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#D4AF37] px-5 py-2.5 text-sm font-semibold text-[#070709] hover:bg-[#E5C158]">
+          Hubungi via WhatsApp
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO SECTION (Layar Penuh + Parallax + Typing Effect) -->
+    <section id="beranda" class="relative flex min-h-[100svh] w-full items-center overflow-hidden bg-[#070709] pt-24 pb-16">
+      <div data-hero-parallax class="pointer-events-none absolute inset-0 scale-105 will-change-transform">
+        <div class="absolute inset-0 bg-gradient-to-br from-[#121218] via-[#070709] to-[#16130B]"></div>
+        <img src="/images/hero_luxury.jpg" alt="Latar belakang arsitektur gelap modern" referrerpolicy="no-referrer"
+          onerror="this.style.display='none'"
+          class="h-full w-full object-cover object-center opacity-75" />
+        <div class="absolute inset-0 bg-gradient-to-t from-[#070709] via-[#070709]/55 to-[#070709]/40"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-[#070709]/95 via-[#070709]/60 to-transparent"></div>
+      </div>
+
+      <div aria-hidden="true" class="pointer-events-none absolute -top-32 right-1/4 h-96 w-96 rounded-full bg-[#D4AF37]/[0.06] blur-[120px]"></div>
+
+      <div class="relative z-10 mx-auto w-full max-w-6xl px-6">
+        <div class="max-w-3xl">
+          <p data-hero-reveal class="mb-6 flex flex-wrap items-center gap-2.5 text-xs font-medium tracking-[0.06em] text-[#B7B5AD]">
+            <span id="hero-address">Garut, Indonesia</span>
+            <span aria-hidden="true" class="text-[#D4AF37]">·</span>
+            <span>Portofolio Personal &amp; Konsultasi Digital</span>
+          </p>
+
+          <h1 id="hero-name" data-hero-reveal class="font-display text-4xl font-semibold leading-[1.08] tracking-tight text-[#F7F6F2] sm:text-6xl lg:text-[4.25rem]">
+            R. DENI RAHMATULLAH
+          </h1>
+
+          <div data-hero-reveal class="mt-5 flex min-h-[2.5rem] items-center text-xl font-medium text-[#E5C158] sm:text-2xl">
+            <span class="mr-2 text-[#8E8C84]">Spesialis</span>
+            <span id="typing-role" class="font-semibold">Web Developer</span>
+            <span aria-hidden="true" class="typing-cursor ml-1 inline-block h-6 w-[2px] bg-[#D4AF37]"></span>
+          </div>
+
+          <p id="hero-desc" data-hero-reveal class="mt-6 max-w-2xl text-base leading-relaxed text-[#C2C0B8] sm:text-lg">
+            Teks perkenalan singkat yang elegan...
+          </p>
+
+          <div data-hero-reveal class="mt-10 flex flex-wrap items-center gap-6">
+            <a id="hero-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer"
+              class="inline-flex min-h-[48px] items-center gap-2.5 rounded-lg bg-[#D4AF37] px-7 py-3.5 text-sm font-semibold text-[#070709] transition-colors duration-200 hover:bg-[#E5C158] whitespace-nowrap shrink-0">
+              <i data-lucide="message-circle" class="h-4 w-4"></i>
+              <span id="hero-btn-text">Hubungi via WhatsApp</span>
+            </a>
+
+            <a href="#layanan" class="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-medium text-[#D6D4CC] hover:text-[#E5C158] transition-colors whitespace-nowrap shrink-0">
+              <span>Jelajahi Layanan</span>
+              <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+            </a>
+
+            <button type="button" data-open-settings
+              class="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-white/[0.12] bg-white/[0.03] px-4 py-2 text-xs font-medium text-[#D6D4CC] hover:border-[#D4AF37]/50 hover:text-[#E5C158] transition-colors whitespace-nowrap shrink-0">
+              <i data-lucide="sliders-horizontal" class="h-3.5 w-3.5"></i>
+              <span>Atur Profil</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <a href="#tentang" aria-label="Gulir ke bagian Tentang Saya" data-scroll-indicator
+        class="absolute bottom-8 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-2 text-xs font-medium tracking-widest text-[#9C9A92] hover:text-[#E5C158] transition-colors">
+        <span>Gulir</span>
+        <span class="flex h-9 w-6 items-start justify-center rounded-full border border-white/20 p-1.5">
+          <i data-lucide="arrow-down" class="h-3 w-3 text-[#D4AF37]"></i>
+        </span>
+      </a>
+    </section>
+
+    <!-- 2. ABOUT ME SECTION (Tanda Tangan Digital & Skill Bars) -->
+    <section id="tentang" class="relative border-t border-white/[0.06] bg-[#090A0D] py-24 sm:py-32">
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="grid grid-cols-1 items-stretch gap-12 lg:grid-cols-12 lg:gap-16">
+          <div class="lg:col-span-5" data-about-reveal>
+            <div class="relative h-full min-h-[420px] overflow-hidden rounded-2xl border border-white/[0.08] bg-gradient-to-br from-[#16171E] to-[#0B0C10]">
+              <img src="/images/portrait_editorial.jpg" alt="Potret profil profesional" referrerpolicy="no-referrer"
+                onerror="this.style.display='none'"
+                class="h-full w-full object-cover object-top" />
+              <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070709]/85 via-transparent to-transparent"></div>
+              <div class="absolute inset-x-0 bottom-0 p-6">
+                <p id="about-address" class="text-xs font-medium text-[#C8C6BE]">Garut, Indonesia</p>
+                <p id="about-card-name" class="mt-1 font-display text-xl font-semibold text-[#F7F6F2]">R. DENI RAHMATULLAH</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col justify-between lg:col-span-7">
+            <div>
+              <p data-about-reveal class="font-mono text-xs font-medium tracking-wider text-[#D4AF37]">
+                01. Tentang Saya
+              </p>
+              <h2 data-about-reveal class="mt-3 font-display text-3xl font-semibold leading-tight tracking-tight text-[#F7F6F2] sm:text-4xl">
+                Mengubah Visi Digital Menjadi Karya yang Berdampak
+              </h2>
+              <p id="about-desc" data-about-reveal class="mt-6 text-base leading-relaxed text-[#B9B7AF]">
+                Teks perkenalan singkat yang elegan...
+              </p>
+
+              <!-- Digital Signature SVG -->
+              <div data-about-reveal class="mt-8 flex flex-wrap items-end justify-between gap-6 border-b border-white/[0.08] pb-8">
+                <div>
+                  <svg viewBox="0 0 300 92" fill="none" xmlns="http://www.w3.org/2000/svg" class="h-20 w-60 text-[#E5C158]">
+                    <path data-signature-path d="M18 68 C22 36, 42 12, 54 18 C64 23, 44 62, 58 64 C70 65, 80 34, 92 38 C100 41, 90 60, 106 56 C118 53, 126 36, 136 42 C144 47, 134 62, 152 54 C168 47, 186 20, 202 24 C214 27, 194 58, 214 54 C228 51, 240 40, 254 44 C264 47, 272 42, 284 38" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+                    <path data-signature-path d="M28 74 C98 65, 192 61, 276 66" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5" stroke-linecap="round" />
+                  </svg>
+                  <p id="signature-label" class="mt-1 font-display text-base italic text-[#D6D4CC]">— R. Deni.</p>
+                </div>
+
+                <div class="text-left sm:text-right">
+                  <p class="text-xs text-[#918F87]">Fokus Utama</p>
+                  <p id="about-professions" class="mt-1 text-sm font-medium text-[#E8E6DF]">Web Development · SEO &amp; Digital Marketing · UI/UX Design</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Skill Bars -->
+            <div class="mt-8 space-y-6" data-about-reveal>
+              <h3 class="text-sm font-semibold tracking-wide text-[#E8E6DF]">Kompetensi &amp; Keahlian Inti</h3>
+              <div id="skills-container" class="space-y-5"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SERVICES / KEAHLIAN SECTION -->
+    <section id="layanan" class="relative border-t border-white/[0.06] bg-[#070709] py-24 sm:py-32">
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="max-w-2xl" data-services-header>
+          <p class="font-mono text-xs font-medium tracking-wider text-[#D4AF37]">02. Layanan Profesional</p>
+          <h2 class="mt-3 font-display text-3xl font-semibold leading-tight tracking-tight text-[#F7F6F2] sm:text-4xl">
+            Solusi Digital Terpadu untuk Pertumbuhan Bisnis Anda
+          </h2>
+          <p class="mt-4 text-base leading-relaxed text-[#A9A8A2]">
+            Setiap layanan dirancang khusus untuk menjawab tantangan nyata—mulai dari fondasi website yang kokoh hingga strategi visibilitas jangka panjang.
+          </p>
+        </div>
+
+        <div id="services-container" class="mt-14 grid grid-cols-1 gap-6 md:grid-cols-3"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 4. FOOTER & KONTAK -->
+  <footer id="kontak" class="relative border-t border-white/[0.08] bg-[#0B0C10] pt-24 pb-12">
+    <div class="mx-auto max-w-6xl px-6">
+      <div data-contact-reveal class="glass-surface rounded-2xl p-8 sm:p-12 lg:p-14">
+        <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-end">
+          <div class="lg:col-span-7">
+            <p class="font-mono text-xs font-medium tracking-wider text-[#D4AF37]">03. Kontak &amp; Kolaborasi</p>
+            <h2 class="mt-3 font-display text-3xl font-semibold leading-tight tracking-tight text-[#F7F6F2] sm:text-5xl">
+              Siap Memulai Proyek Digital Anda Berikutnya?
+            </h2>
+            <p class="mt-5 max-w-xl text-base leading-relaxed text-[#B9B7AF]">
+              Ceritakan kebutuhan website, strategi SEO, atau pengembangan identitas digital Anda. Respons cepat dan konsultasi awal terbuka melalui WhatsApp.
+            </p>
+            <div class="mt-8 flex flex-wrap items-center gap-4">
+              <a id="footer-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer"
+                class="inline-flex min-h-[48px] items-center gap-2.5 rounded-lg bg-[#D4AF37] px-7 py-3.5 text-sm font-semibold text-[#070709] transition-colors duration-200 hover:bg-[#E5C158] whitespace-nowrap shrink-0">
+                <i data-lucide="message-circle" class="h-4 w-4"></i>
+                <span id="footer-btn-text">Hubungi via WhatsApp</span>
+              </a>
+
+              <button type="button" data-open-settings
+                class="inline-flex min-h-[48px] items-center gap-2 rounded-lg border border-white/[0.12] bg-white/[0.03] px-5 py-3 text-xs font-medium text-[#E4E2DA] hover:border-[#D4AF37]/50 hover:text-[#E5C158] transition-colors whitespace-nowrap shrink-0">
+                <i data-lucide="sliders-horizontal" class="h-4 w-4"></i>
+                <span>Ubah Data Kontak</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-6 border-t border-white/[0.08] pt-8 lg:col-span-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
+            <div class="flex items-start gap-3.5">
+              <i data-lucide="map-pin" class="mt-0.5 h-5 w-5 shrink-0 text-[#D4AF37]"></i>
+              <div>
+                <p class="text-xs font-medium text-[#918F87]">Lokasi</p>
+                <p id="footer-address" class="mt-1 text-base font-medium text-[#F4F3EF]">Garut, Indonesia</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5">
+              <i data-lucide="phone" class="mt-0.5 h-5 w-5 shrink-0 text-[#D4AF37]"></i>
+              <div>
+                <p class="text-xs font-medium text-[#918F87]">Telepon / WhatsApp</p>
+                <a id="footer-phone" href="tel:+6281234567890" class="mt-1 inline-block font-mono text-base font-medium tabular-nums text-[#F4F3EF] hover:text-[#E5C158] transition-colors">
+                  +62 812-3456-7890
+                </a>
+              </div>
+            </div>
+
+            <div class="pt-2">
+              <p class="text-xs font-medium text-[#918F87]">Media Sosial</p>
+              <ul id="social-links-list" class="mt-3 flex flex-wrap items-center gap-6"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/[0.06] pt-8 text-xs text-[#8D8B83] sm:flex-row sm:items-center">
+        <p id="copyright-text">© 2026 R. DENI RAHMATULLAH. Seluruh hak cipta dilindungi.</p>
+        <p id="copyright-subtext">Garut, Indonesia · Web Development</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Pengaturan Profil & Kontak -->
+  <div id="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title"
+    class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+    <div class="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-white/[0.12] bg-[#0D0E13] p-6 shadow-2xl sm:p-8">
+      <div class="mb-6 flex items-start justify-between gap-4 border-b border-white/[0.08] pb-4">
+        <div>
+          <h2 id="settings-modal-title" class="font-display text-2xl font-semibold text-[#F7F6F2]">Pengaturan Profil &amp; Kontak</h2>
+          <p class="mt-1 text-xs text-[#9C9A92]">Ubah nama, alamat, nomor HP/WhatsApp, dan tautan media sosial secara langsung.</p>
+        </div>
+        <button type="button" id="close-settings-btn" aria-label="Tutup pengaturan profil"
+          class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/[0.1] bg-white/[0.03] text-[#C8C6BE] hover:text-[#F4F3EF]">
+          <i data-lucide="x" class="h-4 w-4"></i>
+        </button>
+      </div>
+
+      <form id="settings-form" class="space-y-5">
+        <div id="settings-error-box" class="hidden rounded-xl border border-rose-500/35 bg-rose-950/40 p-4 text-xs text-rose-200"></div>
+        <div id="settings-saved-box" class="hidden rounded-xl border border-[#D4AF37]/40 bg-[#D4AF37]/10 px-4 py-3 text-xs font-medium text-[#F4DC94]">
+          Perubahan profil, nomor HP, alamat, dan media sosial berhasil disimpan.
+        </div>
+
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div class="space-y-1.5">
+            <label for="cfg-nama" class="block text-xs font-medium text-[#C8C6BE]">Nama Lengkap</label>
+            <input id="cfg-nama" type="text" class="w-full rounded-lg border border-white/[0.12] bg-white/[0.04] px-3.5 py-2.5 text-sm text-[#F4F3EF] focus:border-[#D4AF37] focus:outline-none" />
+          </div>
+          <div class="space-y-1.5">
+            <label for="cfg-ttd" class="block text-xs font-medium text-[#C8C6BE]">Nama Tanda Tangan</label>
+            <input id="cfg-ttd" type="text" class="w-full rounded-lg border border-white/[0.12] bg-white/[0.04] px-3.5 py-2.5 text-sm text-[#F4F3EF] focus:border-[#D4AF37] focus:outline-none" />
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <label for="cfg-alamat" class="block text-xs font-medium text-[#C8C6BE]">Alamat / Kota</label>
+          <input id="cfg-alamat" type="text" class="w-full rounded-lg border border-white/[0.12] bg-white/[0.04] px-3.5 py-2.5 text-sm text-[#F4F3EF] focus:border-[#D4AF37] focus:outline-none" />
+        </div>
+
+        <div class="grid grid-cols-1 gap-4 border-t border-white/[0.08] pt-4 sm:grid-cols-2">
+          <div class="space-y-1.5">
+            <label for="cfg-hp" class="block text-xs font-medium text-[#C8C6BE]">Nomor HP / WhatsApp</label>
+            <input id="cfg-hp" type="tel" class="w-full rounded-lg border border-white/[0.12] bg-white/[0.04] px-3.5 py-2.5 font-mono text-sm text-[#F4F3EF] focus:border-[#D4AF37] focus:outline-none" />
+          </div>
+          <div class="space-y-1.5">
+            <label for="cfg-wa" class="block text-xs font-medium text-[#C8C6BE]">Link WhatsApp Langsung</label>
+            <input id="cfg-wa" type="url" class="w-full rounded-lg border border-white/[0.12] bg-white/[0.04] px-3.5 py-2.5 font-mono text-xs text-[#D6D4CC] focus:border-[#D4AF37] focus:outline-none" />
+          </div>
+        </div>
+
+        <div class="space-y-3 border-t border-white/[0.08] pt-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-[#D4AF37]">Tautan Media Sosial</span>
+            <button type="button" id="add-social-btn" class="rounded-lg border border-white/[0.12] bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-[#E8E6DF] hover:text-[#E5C158]">+ Tambah</button>
+          </div>
+          <div id="cfg-socials-list" class="space-y-2.5"></div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] pt-4">
+          <button type="button" id="reset-settings-btn" class="rounded-lg border border-white/[0.12] bg-white/[0.03] px-3.5 py-2 text-xs font-medium text-[#C8C6BE] hover:text-[#F4F3EF]">Reset Default</button>
+          <div class="flex items-center gap-2.5">
+            <button type="button" id="cancel-settings-btn" class="rounded-lg px-4 py-2 text-xs font-medium text-[#A9A8A2] hover:text-[#F4F3EF]">Tutup</button>
+            <button type="submit" class="rounded-lg bg-[#D4AF37] px-5 py-2.5 text-xs font-semibold text-[#070709] hover:bg-[#E5C158]">Simpan Perubahan</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Library CDN: Lucide Icons, Lenis Smooth Scroll, GSAP + ScrollTrigger -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <script>
+    // =========================================================================
+    // SISTEM SIMPLE EDITING — UBAH DATA PRIBADI ANDA DI SINI SAJA
+    // Seluruh isi website akan otomatis menyesuaikan dari objek ini.
+    // =========================================================================
+    const SITE_CONFIG = {
+      namaLengkap: "R. DENI RAHMATULLAH",
+      teksTandaTangan: "R. Deni.",
+      daftarProfesi: ["Web Development", "SEO & Digital Marketing", "UI/UX Design"],
+      deskripsiSingkat:
+        "Merancang pengalaman digital berkelas tinggi yang memadukan presisi rekayasa web, estetika antarmuka modern, dan strategi pertumbuhan terukur bagi merek maupun bisnis ambisius.",
+      alamat: "Garut, Indonesia",
+      nomorHpTampil: "+62 812-3456-7890",
+      linkWhatsApp:
+        "https://wa.me/6281234567890?text=Halo%20saya%20tertarik%20bekerja%20sama",
+      teksTombolUtama: "Hubungi via WhatsApp",
+      keahlian: [
+        { nama: "Web Development", persen: 95 },
+        { nama: "SEO & Digital Marketing", persen: 90 },
+        { nama: "UI/UX Design", persen: 85 }
+      ],
+      layanan: [
+        {
+          judul: "Pembuatan Website",
+          deskripsi:
+            "Arsitektur web responsif berperforma tinggi dengan animasi sinematik, kode bersih, serta struktur yang siap berskala untuk bisnis modern."
+        },
+        {
+          judul: "Optimasi SEO",
+          deskripsi:
+            "Audit teknis menyeluruh, riset kata kunci bernilai tinggi, dan penguatan otoritas organik agar bisnis Anda menempati peringkat teratas mesin pencari."
+        },
+        {
+          judul: "Branding Digital",
+          deskripsi:
+            "Perancangan identitas visual, sistem desain konsisten, dan narasi merek yang membangun kepercayaan serta membedakan Anda dari kompetitor."
+        }
+      ],
+      sosialMedia: [
+        {
+          keyword: "Facebook",
+          url: "https://www.facebook.com/urlnamasayadisini/"
+        },
+        {
+          keyword: "Instagram",
+          url: "https://www.instagram.com/urlnamasayadisini/"
+        },
+        {
+          keyword: "TikTok",
+          url: "https://www.tiktok.com/@urlnamasayadisini"
+        }
+      ]
+    };
+
+    // =========================================================================
+    // RENDER DINAMIS KONTEN DARI SITE_CONFIG + LOCALSTORAGE PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY_HTML = "portfolio_site_config_v1";
+    const DEFAULT_SITE_CONFIG = JSON.parse(JSON.stringify(SITE_CONFIG));
+
+    function getActiveConfig() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_HTML);
+        if (!saved) return Object.assign({}, DEFAULT_SITE_CONFIG);
+        return Object.assign({}, DEFAULT_SITE_CONFIG, JSON.parse(saved));
+      } catch (_) {
+        return Object.assign({}, DEFAULT_SITE_CONFIG);
+      }
+    }
+
+    function renderPortfolioFromConfig() {
+      const cfg = getActiveConfig();
+      document.title = cfg.namaLengkap + " — Portofolio Pribadi";
+
+      document.getElementById("nav-brand").textContent = cfg.namaLengkap;
+      document.getElementById("nav-cta").href = cfg.linkWhatsApp;
+      document.getElementById("mobile-cta").href = cfg.linkWhatsApp;
+      document.getElementById("mobile-cta").textContent = cfg.teksTombolUtama;
+
+      document.getElementById("hero-address").textContent = cfg.alamat;
+      document.getElementById("hero-name").textContent = cfg.namaLengkap;
+      document.getElementById("hero-desc").textContent = cfg.deskripsiSingkat;
+      document.getElementById("hero-whatsapp-btn").href = cfg.linkWhatsApp;
+      document.getElementById("hero-btn-text").textContent = cfg.teksTombolUtama;
+
+      document.getElementById("about-address").textContent = cfg.alamat;
+      document.getElementById("about-card-name").textContent = cfg.namaLengkap;
+      document.getElementById("about-desc").textContent =
+        "Berbasis di " +
+        cfg.alamat +
+        ", saya mendampingi bisnis, pendiri startup, dan profesional membangun kehadiran digital yang berkarakter. Dengan pendekatan kolaboratif dan perhatian tinggi pada detail, setiap proyek dirancang agar cepat, mudah ditemukan di mesin pencari, dan memberikan kesan profesional sejak detik pertama pengunjung tiba.";
+      document.getElementById("signature-label").textContent = "— " + cfg.teksTandaTangan;
+      document.getElementById("about-professions").textContent = cfg.daftarProfesi.join(" · ");
+
+      const skillsContainer = document.getElementById("skills-container");
+      skillsContainer.innerHTML = cfg.keahlian
+        .map((skill) => {
+          const pct = Math.max(0, Math.min(100, Math.round(skill.persen)));
+          return `
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-4 text-sm">
+                <span class="font-medium text-[#E4E2DA]">${skill.nama}</span>
+                <span class="font-mono text-xs font-medium tabular-nums text-[#E5C158]">${pct}%</span>
+              </div>
+              <div class="h-2 w-full overflow-hidden rounded-full bg-white/[0.07]">
+                <div
+                  data-skill-bar
+                  data-target-scale="${pct / 100}"
+                  style="transform: scaleX(${pct / 100});"
+                  class="h-full w-full origin-left rounded-full bg-gradient-to-r from-[#B88E26] via-[#D4AF37] to-[#F0D37A] will-change-transform"
+                ></div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      const serviceIcons = ["code-2", "trending-up", "compass"];
+      const servicesContainer = document.getElementById("services-container");
+      servicesContainer.innerHTML = cfg.layanan
+        .map((service, idx) => {
+          const numStr = (idx + 1 < 10 ? "0" : "") + (idx + 1) + ".";
+          const iconName = serviceIcons[idx % serviceIcons.length];
+          let inquiryUrl = cfg.linkWhatsApp;
+          try {
+            const u = new URL(cfg.linkWhatsApp);
+            const curr = u.searchParams.get("text") || "Halo saya tertarik bekerja sama";
+            u.searchParams.set("text", curr + " terkait layanan " + service.judul);
+            inquiryUrl = u.toString();
+          } catch (_) {}
+
+          return `
+            <div data-service-card class="glass-surface service-card-tilt group relative flex flex-col justify-between overflow-hidden rounded-2xl p-8 hover:border-[#D4AF37]/40">
+              <div class="service-card-spotlight absolute inset-0"></div>
+              <div class="relative z-10">
+                <div class="flex items-center justify-between gap-4">
+                  <span class="font-mono text-xs font-medium text-[#D4AF37]">${numStr}</span>
+                  <div class="flex h-11 w-11 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.03] text-[#E5C158] transition-colors duration-200 group-hover:border-[#D4AF37]/40 group-hover:bg-[#D4AF37]/10">
+                    <i data-lucide="${iconName}" class="h-5 w-5"></i>
+                  </div>
+                </div>
+                <h3 class="mt-8 font-display text-2xl font-semibold text-[#F7F6F2]">${service.judul}</h3>
+                <p class="mt-4 text-sm leading-relaxed text-[#B3B1A9]">${service.deskripsi}</p>
+              </div>
+              <div class="relative z-10 mt-8 border-t border-white/[0.08] pt-5">
+                <a href="${inquiryUrl}" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-[#E5C158] transition-colors duration-200 hover:text-[#F4DC94]">
+                  <span>Diskusikan Layanan</span>
+                  <i data-lucide="arrow-up-right" class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+                </a>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      document.getElementById("footer-whatsapp-btn").href = cfg.linkWhatsApp;
+      document.getElementById("footer-btn-text").textContent = cfg.teksTombolUtama;
+      document.getElementById("footer-address").textContent = cfg.alamat;
+
+      const phoneEl = document.getElementById("footer-phone");
+      phoneEl.textContent = cfg.nomorHpTampil;
+      phoneEl.href = "tel:" + cfg.nomorHpTampil.replace(/[^\d+]/g, "");
+
+      const socialList = document.getElementById("social-links-list");
+      socialList.innerHTML = cfg.sosialMedia
+        .map(
+          (item) => `
+          <li>
+            <a href="${item.url}" target="_blank" rel="noopener noreferrer"
+              class="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-medium text-[#E4E2DA] underline decoration-white/20 underline-offset-4 transition-colors duration-200 hover:text-[#E5C158] hover:decoration-[#E5C158]">
+              <span>${item.keyword}</span>
+              <i data-lucide="arrow-up-right" class="h-3.5 w-3.5 text-[#D4AF37]"></i>
+            </a>
+          </li>
+        `
+        )
+        .join("");
+
+      const year = new Date().getFullYear();
+      document.getElementById("copyright-text").textContent =
+        "© " + year + " " + cfg.namaLengkap + ". Seluruh hak cipta dilindungi.";
+      document.getElementById("copyright-subtext").textContent =
+        cfg.alamat + " · " + (cfg.daftarProfesi[0] || "");
+
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    }
+
+    renderPortfolioFromConfig();
+
+    // =========================================================================
+    // MODAL PENGATURAN PROFIL, NOMOR HP, ALAMAT & SOSIAL MEDIA
+    // =========================================================================
+    (function initSettingsModal() {
+      const modal = document.getElementById("settings-modal");
+      const form = document.getElementById("settings-form");
+      const errBox = document.getElementById("settings-error-box");
+      const savedBox = document.getElementById("settings-saved-box");
+      const socialsListEl = document.getElementById("cfg-socials-list");
+      let draftSocials = [];
+
+      function renderSocialRows() {
+        socialsListEl.innerHTML = draftSocials
+          .map(function (s, idx) {
+            return `
+              <div class="grid grid-cols-1 gap-2 rounded-xl border border-white/[0.08] bg-white/[0.02] p-3 sm:grid-cols-12">
+                <input data-social-kw="${idx}" type="text" value="${s.keyword.replace(/"/g, '&quot;')}" placeholder="Instagram"
+                  class="sm:col-span-4 rounded-lg border border-white/[0.1] bg-[#0B0C10] px-3 py-2 text-xs text-[#F4F3EF]" />
+                <input data-social-url="${idx}" type="url" value="${s.url.replace(/"/g, '&quot;')}" placeholder="https://..."
+                  class="sm:col-span-7 rounded-lg border border-white/[0.1] bg-[#0B0C10] px-3 py-2 font-mono text-xs text-[#D6D4CC]" />
+                <button type="button" data-social-del="${idx}" aria-label="Hapus tautan"
+                  class="sm:col-span-1 rounded-lg border border-white/[0.08] py-2 text-xs text-[#9C9A92] hover:text-rose-300">✕</button>
+              </div>
+            `;
+          })
+          .join("");
+
+        socialsListEl.querySelectorAll("[data-social-kw]").forEach(function (inp) {
+          inp.addEventListener("input", function () {
+            draftSocials[Number(inp.dataset.socialKw)].keyword = inp.value;
+          });
+        });
+        socialsListEl.querySelectorAll("[data-social-url]").forEach(function (inp) {
+          inp.addEventListener("input", function () {
+            draftSocials[Number(inp.dataset.socialUrl)].url = inp.value;
+          });
+        });
+        socialsListEl.querySelectorAll("[data-social-del]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            draftSocials.splice(Number(btn.dataset.socialDel), 1);
+            renderSocialRows();
+          });
+        });
+      }
+
+      function openModal() {
+        const cfg = getActiveConfig();
+        document.getElementById("cfg-nama").value = cfg.namaLengkap;
+        document.getElementById("cfg-ttd").value = cfg.teksTandaTangan;
+        document.getElementById("cfg-alamat").value = cfg.alamat;
+        document.getElementById("cfg-hp").value = cfg.nomorHpTampil;
+        document.getElementById("cfg-wa").value = cfg.linkWhatsApp;
+        draftSocials = (cfg.sosialMedia || []).map(function (s) {
+          return { keyword: s.keyword, url: s.url };
+        });
+        renderSocialRows();
+        errBox.classList.add("hidden");
+        savedBox.classList.add("hidden");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+
+      function closeModal() {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+
+      document.querySelectorAll("[data-open-settings]").forEach(function (btn) {
+        btn.addEventListener("click", openModal);
+      });
+      document.getElementById("close-settings-btn").addEventListener("click", closeModal);
+      document.getElementById("cancel-settings-btn").addEventListener("click", closeModal);
+      modal.addEventListener("click", function (e) {
+        if (e.target === modal) closeModal();
+      });
+
+      document.getElementById("cfg-hp").addEventListener("input", function (e) {
+        const digits = e.target.value.replace(/\D/g, "");
+        if (digits) {
+          const normalized = digits.startsWith("0") ? "62" + digits.slice(1) : digits;
+          document.getElementById("cfg-wa").value =
+            "https://wa.me/" + normalized + "?text=Halo%20saya%20tertarik%20bekerja%20sama";
+        }
+      });
+
+      document.getElementById("add-social-btn").addEventListener("click", function () {
+        draftSocials.push({ keyword: "LinkedIn", url: "https://www.linkedin.com/in/profilanda/" });
+        renderSocialRows();
+      });
+
+      document.getElementById("reset-settings-btn").addEventListener("click", function () {
+        localStorage.removeItem(STORAGE_KEY_HTML);
+        renderPortfolioFromConfig();
+        openModal();
+      });
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const nama = document.getElementById("cfg-nama").value.trim();
+        const ttd = document.getElementById("cfg-ttd").value.trim() || nama;
+        const alamat = document.getElementById("cfg-alamat").value.trim();
+        const hp = document.getElementById("cfg-hp").value.trim();
+        const wa = document.getElementById("cfg-wa").value.trim();
+
+        const errs = [];
+        if (!nama) errs.push("Nama lengkap wajib diisi.");
+        if (!alamat) errs.push("Alamat wajib diisi.");
+        if (!hp) errs.push("Nomor HP wajib diisi.");
+        if (!wa.startsWith("http")) errs.push("Link WhatsApp harus diawali https://.");
+
+        if (errs.length > 0) {
+          errBox.textContent = errs.join(" ");
+          errBox.classList.remove("hidden");
+          savedBox.classList.add("hidden");
+          return;
+        }
+
+        const nextCfg = Object.assign({}, getActiveConfig(), {
+          namaLengkap: nama,
+          teksTandaTangan: ttd,
+          alamat: alamat,
+          nomorHpTampil: hp,
+          linkWhatsApp: wa,
+          sosialMedia: draftSocials.map(function (s) {
+            return { keyword: s.keyword.trim(), url: s.url.trim() };
+          }),
+        });
+
+        localStorage.setItem(STORAGE_KEY_HTML, JSON.stringify(nextCfg));
+        errBox.classList.add("hidden");
+        savedBox.classList.remove("hidden");
+        renderPortfolioFromConfig();
+      });
+    })();
+
+    // =========================================================================
+    // INTERAKTIVITAS MENU, TYPING EFFECT & 3D TILT
+    // =========================================================================
+    (function initInteractions() {
+      const header = document.getElementById("site-header");
+      window.addEventListener("scroll", function () {
+        if (window.scrollY > 24) {
+          header.classList.add("bg-[#070709]/85", "backdrop-blur-xl", "border-white/[0.08]");
+          header.classList.remove("border-transparent");
+        } else {
+          header.classList.remove("bg-[#070709]/85", "backdrop-blur-xl", "border-white/[0.08]");
+          header.classList.add("border-transparent");
+        }
+      }, { passive: true });
+
+      const menuBtn = document.getElementById("mobile-menu-btn");
+      const drawer = document.getElementById("mobile-menu-drawer");
+      menuBtn.addEventListener("click", function () {
+        const isHidden = drawer.classList.contains("hidden");
+        drawer.classList.toggle("hidden");
+        menuBtn.setAttribute("aria-expanded", String(isHidden));
+      });
+
+      document.querySelectorAll(".mobile-nav-link").forEach(function (link) {
+        link.addEventListener("click", function () {
+          drawer.classList.add("hidden");
+          menuBtn.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      // Service cards 3D tilt & spotlight
+      document.querySelectorAll("[data-service-card]").forEach(function (card) {
+        card.addEventListener("mousemove", function (e) {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          card.style.setProperty("--mouse-x", x + "px");
+          card.style.setProperty("--mouse-y", y + "px");
+          const rotateX = ((y / rect.height) - 0.5) * -6;
+          const rotateY = ((x / rect.width) - 0.5) * 6;
+          card.style.transform =
+            "perspective(900px) rotateX(" + rotateX.toFixed(2) + "deg) rotateY(" + rotateY.toFixed(2) + "deg) translateY(-4px)";
+        });
+        card.addEventListener("mouseleave", function () {
+          card.style.transform = "perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)";
+        });
+      });
+
+      // Dynamic Typing Effect
+      const roleEl = document.getElementById("typing-role");
+      const words = SITE_CONFIG.daftarProfesi;
+      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (!prefersReduced && words.length > 0) {
+        let wordIndex = 0;
+        let charIndex = words[0].length;
+        let isDeleting = true;
+
+        function tickTyping() {
+          const currentWord = words[wordIndex];
+          if (!isDeleting) {
+            charIndex = Math.min(currentWord.length, charIndex + 1);
+            roleEl.textContent = currentWord.slice(0, charIndex);
+            if (charIndex === currentWord.length) {
+              isDeleting = true;
+              setTimeout(tickTyping, 1800);
+              return;
+            }
+            setTimeout(tickTyping, 75);
+          } else {
+            charIndex = Math.max(0, charIndex - 1);
+            roleEl.textContent = currentWord.slice(0, charIndex);
+            if (charIndex === 0) {
+              isDeleting = false;
+              wordIndex = (wordIndex + 1) % words.length;
+              setTimeout(tickTyping, 350);
+              return;
+            }
+            setTimeout(tickTyping, 42);
+          }
+        }
+        setTimeout(tickTyping, 1600);
+      } else if (words.length > 0) {
+        roleEl.textContent = words[0];
+      }
+    })();
+
+    // =========================================================================
+    // FULL SCROLL ANIMATION (LENIS + GSAP + SCROLLTRIGGER)
+    // =========================================================================
+    (function initScrollAnimations() {
+      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (prefersReduced || typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") {
+        return;
+      }
+
+      gsap.registerPlugin(ScrollTrigger);
+
+      if (typeof Lenis !== "undefined") {
+        const lenis = new Lenis({
+          duration: 1.15,
+          easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); },
+          smoothWheel: true,
+        });
+        lenis.on("scroll", ScrollTrigger.update);
+        gsap.ticker.add(function (time) {
+          lenis.raf(time * 1000);
+        });
+        gsap.ticker.lagSmoothing(0);
+      }
+
+      gsap.from("[data-hero-reveal]", {
+        y: 28,
+        opacity: 0,
+        duration: 0.85,
+        stagger: 0.1,
+        ease: "power3.out",
+        clearProps: "transform,opacity",
+      });
+
+      gsap.to("[data-scroll-indicator]", {
+        y: 8,
+        duration: 1.5,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut",
+      });
+
+      gsap.to("[data-hero-parallax]", {
+        yPercent: 18,
+        ease: "none",
+        scrollTrigger: {
+          trigger: "#beranda",
+          start: "top top",
+          end: "bottom top",
+          scrub: true,
+        },
+      });
+
+      gsap.from("[data-about-reveal]", {
+        y: 32,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.12,
+        ease: "power3.out",
+        clearProps: "transform,opacity",
+        scrollTrigger: {
+          trigger: "#tentang",
+          start: "top 76%",
+          once: true,
+        },
+      });
+
+      gsap.utils.toArray("[data-signature-path]").forEach(function (path, index) {
+        const len = path.getTotalLength();
+        gsap.set(path, { strokeDasharray: len, strokeDashoffset: len });
+        gsap.to(path, {
+          strokeDashoffset: 0,
+          duration: index === 0 ? 1.8 : 0.7,
+          delay: index === 0 ? 0.15 : 1.45,
+          ease: "power2.inOut",
+          scrollTrigger: {
+            trigger: "#tentang",
+            start: "top 70%",
+            once: true,
+          },
+        });
+      });
+
+      gsap.utils.toArray("[data-skill-bar]").forEach(function (bar) {
+        const targetScale = Number(bar.getAttribute("data-target-scale") || "1");
+        gsap.fromTo(
+          bar,
+          { scaleX: 0 },
+          {
+            scaleX: targetScale,
+            duration: 1.15,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: bar,
+              start: "top 88%",
+              once: true,
+            },
+          }
+        );
+      });
+
+      gsap.from("[data-services-header]", {
+        y: 28,
+        opacity: 0,
+        duration: 0.75,
+        ease: "power3.out",
+        clearProps: "transform,opacity",
+        scrollTrigger: {
+          trigger: "#layanan",
+          start: "top 78%",
+          once: true,
+        },
+      });
+
+      gsap.from("[data-service-card]", {
+        y: 36,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.14,
+        ease: "power3.out",
+        clearProps: "transform,opacity",
+        scrollTrigger: {
+          trigger: "#layanan",
+          start: "top 72%",
+          once: true,
+        },
+      });
+
+      gsap.from("[data-contact-reveal]", {
+        y: 32,
+        opacity: 0,
+        duration: 0.85,
+        ease: "power3.out",
+        clearProps: "transform,opacity",
+        scrollTrigger: {
+          trigger: "#kontak",
+          start: "top 82%",
+          once: true,
+        },
+      });
+    })();
+  </script>
+</body>
+</html>
